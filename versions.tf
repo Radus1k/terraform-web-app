@@ -5,15 +5,15 @@ terraform {
   }
 }
 
-provider "github" {
-  token = var.github_token
-  owner = "Radus1k"
-}
+# provider "github" {
+#   token = var.github_token
+#   owner = "Radus1k"
+# }
 
 provider "aws" {
   region = var.aws_region
 }
 
-provider "key_name" {
-  region = var.key_name
-}
+# provider "key_name" {
+#   region = var.key_name
+# }

@@ -17,7 +17,7 @@ resource "aws_security_group" "django" {
     from_port   = 22
     to_port     = 22
     protocol    = "tcp"
-    cidr_blocks = [var.my_ip]   # e.g. "86.120.x.x/32" — never 0.0.0.0/0
+    cidr_blocks = [var.my_ip]
   }
 
   ingress {

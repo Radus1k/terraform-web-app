@@ -12,3 +12,8 @@ variable "key_name" {
   type      = string
   sensitive = true
 }
+
+variable "my_ip" {
+  type      = string
+  sensitive = true
+}

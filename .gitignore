@@ -6,3 +6,4 @@
 *.tfstate.*
 .terraform.lock.hcl   # keep this one actually — remove this line
 crash.log
+my-web-app.pem

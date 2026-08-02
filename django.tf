@@ -17,7 +17,7 @@ resource "aws_security_group" "django" {
     from_port   = 22
     to_port     = 22
     protocol    = "tcp"
-    cidr_blocks = [var.my_ip]   # e.g. "86.120.x.x/32" — never 0.0.0.0/0
+    cidr_blocks = [var.my_ip] # e.g. "86.120.x.x/32" — never 0.0.0.0/0
   }
 
   ingress {
@@ -41,7 +41,11 @@ resource "aws_instance" "django" {
   instance_type          = "t3.micro"
   key_name               = var.key_name
   vpc_security_group_ids = [aws_security_group.django.id]
-  user_data              = file("${path.module}/bootstrap.sh")
+  user_data = templatefile("${path.module}/bootstrap.sh", {
+    db_host     = aws_db_instance.django.address
+    db_password = var.db_password
+    redis_host  = aws_elasticache_cluster.django.cache_nodes[0].address
+  })
 
   tags = { Name = "django-app" }
 }
